@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giada Izzo · Computer Engineer</title>
+<meta name="description" content="Giada Izzo, computer engineer (BSc, University of Padua). Robotics, embedded systems and wearable technology: ROS 2, C/C++, Arduino. Projects, CV and contact.">
+<meta name="author" content="Giada Izzo">
+<link rel="canonical" href="https://giadaizzo23.github.io/">
+<meta name="theme-color" content="#0c1014">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Giada Izzo">
+<meta property="og:title" content="Giada Izzo · Computer Engineer">
+<meta property="og:description" content="Giada Izzo, computer engineer (BSc, University of Padua). Robotics, embedded systems and wearable technology: ROS 2, C/C++, Arduino. Projects, CV and contact.">
+<meta property="og:url" content="https://giadaizzo23.github.io/">
+<meta property="og:image" content="https://giadaizzo23.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Giada Izzo, computer engineer: a rendered android bust, half machine and half human anatomy.">
+<meta property="og:locale" content="en_GB">
+<meta property="profile:first_name" content="Giada">
+<meta property="profile:last_name" content="Izzo">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Giada Izzo", "jobTitle": "Computer Engineer", "url": "https://giadaizzo23.github.io/", "image": "https://giadaizzo23.github.io/assets/og.jpg", "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Padua"}, "knowsAbout": ["Robotics", "ROS 2", "Embedded systems", "C++", "Wearable technology"], "knowsLanguage": ["it", "en", "de", "es"], "sameAs": ["https://github.com/GiadaIzzo23"]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect x=%273%27 y=%273%27 width=%2758%27 height=%2758%27 rx=%2714%27 fill=%27%230c1014%27 stroke=%27%23c9d2da%27 stroke-width=%274%27/%3E%3Ctext x=%2732%27 y=%2742%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27700%27 font-size=%2726%27 fill=%27%23c9d2da%27%3EGI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a product launch for one person: studio-lit, quiet, exact.
+   IDEA: the android is the cover, the engineer is underneath: plating peels off plate by plate.
+   PICTURE: half bust pre-rendered in Blender Cycles; body-left is human anatomy (BodyParts3D), body-right is machinery.
+   COLOUR and TYPE: black studio with a soft light behind the bust, white plating, anatomical red accent; Chakra Petch + IBM Plex Sans.
+   LAYOUT: full-bleed stage, small spaced name on top, intro bottom left, sections continue dark below. */
+:root{color-scheme:light;--mist1:#e4eaee;--mist2:#a9b8c2;--ink:#0f1418;--mute:#51606b;--red:#d9382e;--dark:#0c1014}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--dark);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Chakra Petch",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;
+  background:radial-gradient(ellipse 60% 70% at 50% 40%,#dfe7ec 0%,#c3d0d8 45%,#8d9ea9 100%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:18%;background:linear-gradient(transparent,var(--dark));pointer-events:none;z-index:3}
+.name{position:absolute;inset:14% 0 auto 0;text-align:center;font:600 clamp(80px,17vw,290px)/0.9 "Chakra Petch",sans-serif;letter-spacing:-.03em;color:rgba(255,255,255,.55);
+  text-shadow:0 1px 0 rgba(255,255,255,.6);z-index:0;user-select:none;white-space:nowrap}
+#stage{position:absolute;inset:0;z-index:1;cursor:crosshair;touch-action:pan-y}
+#gl{width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease;-webkit-mask-image:linear-gradient(#000 80%,transparent 96%);mask-image:linear-gradient(#000 80%,transparent 96%)}
+.ready #gl{opacity:1}
+#tag{position:absolute;left:0;top:0;pointer-events:none;background:rgba(12,16,20,.82);backdrop-filter:blur(6px);color:#eef1f4;border-radius:12px;padding:10px 14px;
+  width:240px;font-size:14px;line-height:1.4;opacity:0;transition:opacity .25s;z-index:4}
+#tag b{display:block;font:600 17px "Chakra Petch";color:#ff6a5c}
+.top{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:22px max(5vw,18px);z-index:5}
+.mark{display:inline-grid;place-items:center;width:38px;height:38px;border:1.5px solid currentColor;border-radius:9px;font:600 16px "Chakra Petch";letter-spacing:.04em;text-decoration:none;transition:color .2s}.top .mark:hover{color:#fff}
+.top nav{display:flex;gap:24px}.top nav a{text-decoration:none;color:var(--mute)}.top nav a:hover{color:var(--ink)}
+.intro{position:absolute;left:max(5vw,18px);bottom:max(9vh,64px);z-index:5;max-width:440px}
+.intro h1{font-size:clamp(30px,3.4vw,46px);color:var(--ink)}
+.intro p{color:var(--mute);margin:14px 0 0}
+.hint{position:absolute;right:max(5vw,18px);bottom:max(9vh,64px);z-index:5;color:var(--mute);font-size:14px;max-width:230px;text-align:right}
+.load{position:absolute;left:50%;top:50%;width:160px;height:2px;margin-left:-80px;background:rgba(0,0,0,.1);z-index:2;transition:opacity .6s}
+.load i{display:block;height:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
+.ready .load{opacity:0}
+.nogl .load::after{content:"The android images could not be loaded.";position:absolute;top:12px;left:-60px;width:280px;text-align:center;font-size:14px;color:var(--mute)}
+
+.band{background:var(--dark);color:#eef1f4;padding:clamp(56px,8vw,120px) max(6vw,18px)}
+.band h2{font-size:clamp(32px,4.4vw,52px);max-width:16ch}
+.band p{color:#9aa6b2;max-width:60ch}
+.credits{font-size:13px;color:#7b8794;padding:28px max(6vw,18px);background:var(--dark);border-top:1px solid #1f2830}
+.credits a{color:#aab6c2}
+
+@media(max-width:700px){.top{padding:16px 18px}.top nav{gap:14px;font-size:14px}.name{inset:12% 0 auto 0;font-size:16vw}.hint{display:none}.intro{bottom:40px;right:18px}}
+
+/* dark studio: black at the top and below the waist, a soft light behind the bust */
+.hero{background:radial-gradient(ellipse 42% 48% at 50% 50%,#56626d 0%,#2a333b 45%,#0c1014 82%)}
+.top .mark,.top nav a{color:#c9d2da}.top nav a:hover{color:#fff}
+.intro h1{color:#f1f4f6}.intro p,.hint{color:#9aa6b2}
+.name{color:rgba(240,244,247,.92);text-shadow:none}
+/* the name, small and spaced, under the menu */
+.name{inset:11% 0 auto 0;font-size:clamp(34px,4.6vw,64px);letter-spacing:.32em;padding-left:.32em}
+
+/* the hero ends at the waist: everything below is information on black */
+.hint{left:0;right:0;margin:0 auto;bottom:auto;top:calc(11% + clamp(34px,4.6vw,64px) + 14px);text-align:center;max-width:none;font-size:13px;letter-spacing:.04em}
+.lead{background:var(--dark);color:#f1f4f6;padding:clamp(8px,2vw,24px) max(6vw,18px) 0}
+.lead h1{font-size:clamp(34px,4.4vw,58px)}
+.lead p{color:#9aa6b2;margin:14px 0 0;max-width:52ch}
+
+/* information on black */
+.lead p{font-size:clamp(17px,1.4vw,20px);max-width:58ch}
+.facts{list-style:none;padding:0;margin:clamp(28px,4vw,48px) 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:#1f2830;border:1px solid #1f2830}
+.facts li{background:var(--dark);padding:18px 20px}.facts b{display:block;font:600 22px "Chakra Petch";color:#fff}.facts span{color:#9aa6b2;font-size:14px}
+.kicker{font:500 13px "IBM Plex Sans";letter-spacing:.14em;text-transform:uppercase;color:#ff6a5c!important;margin:0 0 14px}
+.band h2{margin-bottom:28px;max-width:22ch}
+.band h3.sub{font:600 24px "Chakra Petch";margin:clamp(48px,6vw,80px) 0 18px;color:#fff}
+.band h4{font:600 18px "Chakra Petch";margin:0 0 6px;color:#fff}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(20px,4vw,56px)}
+.cols p{margin:0}
+.feature{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.feature p{margin:0 0 16px}
+@media (max-width:820px){.feature{grid-template-columns:1fr}}
+.stats{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:#1f2830;border:1px solid #1f2830}
+.stats li{background:#0f151a;padding:16px 18px}.stats b{display:block;font:600 30px "Chakra Petch";color:#fff;line-height:1.1}.stats span{color:#9aa6b2;font-size:14px}
+.tags{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:13px;color:#c9d2da;border:1px solid #2a343d;border-radius:999px;padding:3px 11px}
+.muted{color:#7b8794!important;font-size:14px}.band a{color:#e8edf1;text-underline-offset:3px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:700px){.cards{grid-template-columns:1fr}}.cards .more{margin-top:14px;font-size:15px}
+.cards article{border:1px solid #1f2830;border-radius:14px;padding:20px;background:#0f151a}.cards p{margin:0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px 40px;margin-bottom:clamp(40px,5vw,64px)}
+.grid p{margin:0;font-size:15px}.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));margin:clamp(40px,5vw,64px) 0 0}
+.timeline{border-left:1px solid #2a343d;padding-left:24px;display:grid;gap:26px;max-width:760px}
+.timeline>div{position:relative}.timeline>div::before{content:"";position:absolute;left:-29px;top:7px;width:9px;height:9px;border-radius:50%;background:#ff6a5c}
+.timeline time{font-size:13px;color:#7b8794;letter-spacing:.04em}.timeline p{margin:0;font-size:15px}
+.links{display:flex;gap:24px;flex-wrap:wrap;font:600 20px "Chakra Petch"}
+
+.prose{max-width:760px}.prose p{margin:0 0 18px}.prose p:last-child{margin:0}.prose .focus{margin:28px 0}
+.focus{border-left:2px solid #ff6a5c;padding-left:16px;color:#c9d2da!important}.focus b{color:#fff;font-weight:500}
+.cvdl{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;border:1px solid #1f2830;border-radius:14px;padding:22px 24px;margin:clamp(40px,5vw,64px) 0 0;background:#0f151a}
+.cvdl p{margin:0;font-size:15px}
+.btn{display:inline-block;font:600 16px "Chakra Petch";padding:12px 20px;border-radius:999px;background:#ff6a5c;color:#0c1014!important;text-decoration:none}
+.btn[aria-disabled=true]{background:#1f2830;color:#7b8794!important;cursor:default}
+.affil{margin:14px 0 clamp(24px,3vw,36px);padding:10px 14px;border:1px solid #2a343d;border-left:2px solid #ff6a5c;border-radius:8px;font-size:15px;color:#c9d2da;max-width:760px}.affil b{color:#fff;font-weight:500}
+.thesisrow{margin-top:clamp(28px,4vw,44px)}.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn.ghost{background:transparent;border:1px solid #c9d2da;color:#e6ebef!important}.btn.ghost[aria-disabled=true]{border-color:#2a343d;color:#7b8794!important}
+.btn:not([aria-disabled]){cursor:pointer}
+#thesis{width:min(900px,100vw);height:min(92vh,100dvh);max-width:100vw;max-height:100dvh;padding:0;border:1px solid #2a343d;border-radius:14px;background:#0c1014;color:#e6ebef;overflow:hidden}
+#thesis[open]{display:flex;flex-direction:column}#thesis::backdrop{background:rgba(5,8,10,.82)}
+.thead{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #1f2830}
+.thead b{display:block;font:600 15px "Chakra Petch";line-height:1.25}.thead span{font-size:13px;color:#7b8794}
+#thesis-close{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #2a343d;background:none;color:#e6ebef;font-size:22px;line-height:1;cursor:pointer}
+#thesis-pages{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;align-items:center;gap:14px;background:#151b21}
+#thesis-pages canvas{width:100%;max-width:820px;background:#fff;border-radius:3px;box-shadow:0 4px 20px rgba(0,0,0,.4);user-select:none}
+@media(max-width:700px){#thesis{height:100dvh;border-radius:0}#thesis-pages{padding:8px}}
+</style>
+</head>
+<body>
+<header class="hero" id="inizio">
+  <div class="top"><a class="mark" href="#inizio" aria-label="Giada Izzo, back to top">GI</a>
+    <nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">CV</a><a href="#contact">Contact</a></nav></div>
+  <div class="name" aria-hidden="true">GIADA IZZO</div>
+  <div class="load" aria-hidden="true"><i id="loadbar"></i></div>
+  <div id="stage" role="img" aria-label="Half-bust android, rendered in Blender. Moving the pointer opens the plating and sets what is underneath in motion: one side shows human anatomy, bones, vessels and muscles; the other an aluminium mechanical body with motors, gears and sensors.">
+    <canvas id="gl"></canvas><div id="tag"><b></b><span></span></div>
+  </div>
+  <p class="hint">Move your pointer over the android. Machine on the left, human on the right.</p>
+</header>
+
+<main>
+  <section class="lead">
+    <h1>Computer engineer.</h1>
+    <p>BSc in Computer Engineering from the University of Padua.<br>I build systems where software meets hardware: sensors, embedded code and ROS 2, with a strong interest in robotics, artificial intelligence and wearable technology.</p>
+    <ul class="facts">
+      <li><b>BSc</b><span>Computer Engineering, University of Padua, 2026</span></li>
+      <li><b>Internship</b><span>Robotics, at the IAS-Lab of the University of Padua</span></li>
+      <li><b>3 countries</b><span>Studied in Ireland, Germany and Spain</span></li>
+    </ul>
+  </section>
+
+  <section class="band" id="about">
+    <p class="kicker">About</p>
+    <h2>Curious, adaptable, hands-on.</h2>
+    <div class="prose">
+        <p>My degree sharpened how I analyse problems and break them down.</p>
+        <p>Studying abroad did the rest: a year of high school in Ireland, then Erasmus+ semesters at OTH Regensburg in Germany and at UPF in Barcelona. I learned to adapt quickly, to work on my own and to collaborate with people from very different backgrounds.</p>
+        <p>Since 2016 I have volunteered at CoderDojo Zero Branco, teaching children Scratch, Arduino and micro:bit, on both the software and the hardware side.</p>
+        <p class="focus"><b>What drives me: wearable technology.</b> Devices that sit on the body, sense it and respond to it, where tiny sensors, embedded code and careful design meet the person using them. My thesis on assistive walking aids came from the same interest: technology that supports people in everyday life.</p>
+        <p>I am now looking for an opportunity to apply C/C++, ROS 2 and hardware–software integration in robotics, AI or wearables, while continuing towards a master's degree.</p>
+    </div>
+  </section>
+
+  <section class="band" id="projects">
+    <p class="kicker">Main project · Bachelor's thesis and internship</p>
+    <h2>Low-cost ultrasonic obstacle detection for a smart walker</h2>
+    <p class="affil">Work carried out within the <b>IAS-Lab, Neurorobotics group</b>, Department of Information Engineering, University of Padua (UNIPD).</p>
+    <div class="feature">
+      <div>
+        <p>Standard walkers give mechanical support but no awareness of what is around them. Most research smart walkers rely on depth cameras or LiDAR, which keeps them expensive. For the EasyWalk platform of the Intelligent Autonomous Systems Lab (University of Padua) I designed and built a detection subsystem around six HC-SR04 ultrasonic sensors, covering the front, the sides and the floor.</p>
+        <p>An Arduino Mega 2560, programmed in C/C++, reads the sensors in sequence and streams the distances over serial to a ROS 2 Jazzy pipeline. Three nodes handle acquisition, priority-ordered decision logic with hysteresis, and live feedback. The logic classifies the scene into nine states, from clear path and directional steering to full stop and floor-drop detection, with every threshold in a YAML file so it can be tuned without touching the firmware. The sensor array is described as a reusable XACRO macro and shown in RViz, and it joins the existing platform with no change to its core architecture.</p>
+        <p class="muted">Tested on the real hardware. Thesis: <i>Design and Implementation of a Low-Cost Ultrasonic Obstacle Detection System for Smart Walkers</i>, 2026.</p>
+      </div>
+      <ul class="stats">
+        <li><b>6</b><span>ultrasonic sensors: front, sides, floor</span></li>
+        <li><b>9</b><span>decision states, with priorities and hysteresis</span></li>
+        <li><b>€53.60</b><span>hardware cost, against a €65 budget</span></li>
+        <li><b>≈180 ms</b><span>worst-case latency, within the 200 ms requirement</span></li>
+      </ul>
+    </div>
+    <ul class="tags"><li>ROS 2 Jazzy</li><li>C/C++</li><li>Arduino Mega 2560</li><li>Python</li><li>URDF / XACRO</li><li>RViz</li><li>Ubuntu 24.04 · WSL2</li><li>Git</li></ul>
+    <div class="cvdl thesisrow">
+      <div><h4>Thesis and code</h4><p>Read the full thesis here, and browse the code as it was at the end of the thesis on GitHub.</p></div>
+      <div class="btns"><a class="btn" id="thesis-open" role="button" tabindex="0" aria-disabled="true">Thesis · coming soon</a><a class="btn ghost" id="walker-repo" href="https://github.com/GiadaIzzo23/smartwalker-ultrasonic" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+    </div>
+
+    <h3 class="sub">Other projects</h3>
+    <div class="cards">
+      <article><h4>CityLogic · SimCity Lite engine</h4><p>Rule-based city simulation in Java, built in a team of four for the Software Engineering exam (2025–26). On a 20×20 grid, each tick updates budget, population, energy, pollution and happiness, which combine into a City Health index. City policies switch at runtime (Strategy), buildings come from a Factory, and the dashboards follow the engine through Observer, in an MVC structure. There is a Swing desktop dashboard, plus a web dashboard and REST API on Spring Boot with live charts. Cities save to JSON, and unit tests run in CI.</p><ul class="tags"><li>Java 17</li><li>Spring Boot</li><li>Swing</li><li>JUnit</li><li>GitHub Actions</li><li>Private for now</li></ul></article>
+      <article><h4>Home energy manager</h4><p>Command-line home automation system in C++, built in a team of three. It manages manual appliances (solar panels, thermostat, water heater, fridge) and fixed-cycle ones (washing machine, dishwasher, shutters and more). It enforces the 3.5 kW grid limit, switching devices off when the limit is reached, and runs schedules and timers on a simulated clock. It also reports each device's energy use and logs every interaction. My part: the command interpreter and the time module.</p><ul class="tags"><li>C++11</li><li>CMake</li><li>OOP</li><li>Public soon</li></ul></article>
+      <article><h4>URL Shortener</h4><p>Web application in TypeScript and React on AWS services, with an interface in three languages.</p><ul class="tags"><li>TypeScript</li><li>React</li><li>AWS</li></ul></article>
+      <article><h4>ASCII animations</h4><p>Five Python scripts that turn maths and images into animated, coloured ASCII art in a desktop window: a lily that grows and blooms, Saturn computed from a short formula, Van Gogh's <i>The Starry Night</i> in moving characters. Each scene computes a brightness and a colour for every cell of a character grid. The brightness picks a character from a density ramp, and pre-rendered glyph stamps are tinted and tiled into one frame, redrawn about 25 times per second.</p><ul class="tags"><li>Python</li><li>NumPy</li><li>Pillow</li><li>Tkinter</li></ul><p class="more"><a href="https://github.com/GiadaIzzo23/ascii-animations">View on GitHub →</a></p></article>
+    </div>
+    <p class="muted"><a href="https://github.com/GiadaIzzo23">More on GitHub →</a></p>
+  </section>
+
+  <section class="band" id="skills">
+    <p class="kicker">Skills and CV</p>
+    <h2>What I work with</h2>
+    <div class="grid">
+      <div><h4>Programming</h4><p>C, C++, Java, Python (advanced) · TypeScript, React, HTML and web development</p></div>
+      <div><h4>Robotics</h4><p>ROS 2 (Jazzy) · URDF / XACRO · RViz · ultrasonic sensing</p></div>
+      <div><h4>Embedded hardware</h4><p>Arduino (advanced) · Raspberry Pi · Sense HAT · micro:bit</p></div>
+      <div><h4>Systems</h4><p>Linux (Ubuntu), macOS, Windows · virtual machines, WSL2 · network architectures · database systems</p></div>
+    </div>
+
+    <div class="timeline">
+      <div><time>Sep – Oct 2026</time><h4>Robotics intern, IAS-Lab, University of Padua</h4><p>225-hour curricular internship: obstacle detection and navigation modules for the EasyWalk smart walker in ROS 2.</p></div>
+      <div><time>2023 – 2026</time><h4>BSc in Computer Engineering, University of Padua</h4><p>Department of Information Engineering, graduated November 2026.</p></div>
+      <div><time>2025 – 2026</time><h4>Erasmus+, UPF, Barcelona</h4><p>Study exchange, taught in English.</p></div>
+      <div><time>2024 – 2025</time><h4>Erasmus+, OTH Regensburg, Germany</h4><p>Five-month study exchange, taught in English.</p></div>
+      <div><time>2021 – 2022</time><h4>Exchange year in Ireland</h4><p>Fourth year of high school with Intercultura, on an INPS ITACA scholarship.</p></div>
+    </div>
+
+    <div class="cvdl"><div><h4>Full CV</h4><p>The complete CV in English, as a PDF.</p></div><a class="btn" id="cvpdf" href="assets/Giada_Izzo_CV.pdf" download="Giada_Izzo_CV.pdf" type="application/pdf">Download CV (PDF)</a></div>
+    <div class="grid two">
+      <div><h4>Languages</h4><p>Italian, native · English, C2 / C1 · German, A2 · Spanish, A1</p></div>
+      <div><h4>Awards</h4><p>Bronze medal, EUSO 2021 science olympiad (biology) · INPS ITACA scholarship, 2021 · Erasmus+ grants, 2024 and 2025</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <p class="kicker">Contact</p>
+    <h2>Let's build something.</h2>
+    <p>Open to roles and projects in robotics, embedded systems and AI.</p>
+    <p class="links"><a class="mail" data-k="116,118,106,53,115,112,104,116,110,71,58,57,104,107,104,112,110,53,118,129,129,112" href="#contact">Email</a><a href="https://github.com/GiadaIzzo23">GitHub</a></p>
+  </section>
+</main>
+<footer class="credits">Female anatomy: Human Reference Atlas, 3D Reference Organ Set for Female v1.5 (K. Browne, H. Schlehlein, HuBMAP), CC BY 4.0. Skull, ribs, shoulder girdle, muscles and blood vessels: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/">BodyParts3D</a> © The Database Center for Life Science, CC BY 4.0, fitted onto the female skeleton and warped to the android shell. Meshes via the Human Atlas project, cropped and simplified for the web. Android shell: <a href="http://www.makehumancommunity.org/">MakeHuman</a> base mesh, CC0. Rendered with Blender Cycles (GPL; renders are not covered by the GPL). Android hardware modelled in code.</footer>
+<dialog id="thesis" aria-label="Bachelor's thesis">
+  <div class="thead"><div><b>Design and Implementation of a Low-Cost Ultrasonic Obstacle Detection System for Smart Walkers</b><span>Giada Izzo · BSc thesis, University of Padua, 2026 · IAS-Lab, Neurorobotics group</span></div><button id="thesis-close" aria-label="Close">×</button></div>
+  <div id="thesis-pages"></div>
+</dialog>
+<script type="module" src="js/android.js"></script>
+<script type="module" src="js/thesis.js"></script>
+</body>
+</html>
